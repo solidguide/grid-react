@@ -36,7 +36,7 @@ export function Orders({ orders }: { orders: Order[] }) {
 - **React components in cells and headers:** `cellRenderer: reactCellRenderer(StatusPill)` and `setHeader: reactHeader(StatusHeader)`. Pass `{ wrap }` to re-provide app context.
 - **Everything from `@solidguide/grid`** (`createGrid`, `initializeGridLicense`, `GridError`, and all types) is re-exported.
 
-With Vite, add `optimizeDeps: { exclude: ["@solidguide/grid", "@solidguide/grid-react"] }` to `vite.config.ts` so the dev server finds the grid's sort and filter worker. In the Next.js App Router, render the grid from your own `"use client"` component, because Server Components can't pass functions such as `valueFormatter` or `onChange`.
+With Vite, add `optimizeDeps: { exclude: ["@solidguide/grid"] }` to `vite.config.ts` so the dev server finds the grid's sort and filter worker. Don't exclude `@solidguide/grid-react`. In the Next.js App Router, render the grid from your own `"use client"` component, because Server Components can't pass functions such as `valueFormatter` or `onChange`.
 
 Full guide: [React docs](https://solidguide.net/docs/grid/v1/react).
 
