@@ -1,0 +1,75 @@
+{
+  "name": "@solidguide/grid-react",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "React wrapper for SolidGuide Grid (@solidguide/grid).",
+  "license": "MIT",
+  "homepage": "https://solidguide.net/docs/grid/v1/react",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solidguide/grid-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/solidguide/grid-react/issues"
+  },
+  "author": "SolidGuide.net",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "react",
+    "grid",
+    "data-grid",
+    "datagrid",
+    "react-data-grid",
+    "typescript",
+    "virtualization",
+    "tanstack-intent"
+  ],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "check:skills": "node ./scripts/check-skills.mjs",
+    "release:check": "npm run test && npm run typecheck && npm run check:skills && npm run build && node ./scripts/assert-pack.mjs",
+    "prepublishOnly": "npm run release:check",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "peerDependencies": {
+    "@solidguide/grid": "^1.0.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@solidguide/grid": "^1.0.0",
+    "@types/node": "~22.15.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "25.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9.3",
+    "vite": "^8.4.3",
+    "vitest": "5.1.1"
+  }
+}
