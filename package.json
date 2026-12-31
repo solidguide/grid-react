@@ -51,7 +51,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "check:skills": "node ./scripts/check-skills.mjs",
-    "release:check": "npm run test && npm run typecheck && npm run check:skills && npm run build && node ./scripts/assert-pack.mjs",
+    "release:check": "npm run test && npm run typecheck && npm run check:skills && npm run build && node ./scripts/assert-pack.mjs && npm pack --dry-run",
     "prepublishOnly": "npm run release:check",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
   },
