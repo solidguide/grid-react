@@ -131,7 +131,7 @@ export const columns: ColumnDef<Order>[] = [
 ## Next.js and Vite
 
 - **Next.js App Router:** the package is marked `"use client"`, but Server Components can't pass functions (`valueFormatter`, `cellRenderer`, `on*` handlers) to it. Put the grid in your own `"use client"` component that defines the columns, and pass it data from the server. The server renders the empty container; the grid appears after hydration.
-- **Vite:** add `optimizeDeps: { exclude: ["@solidguide/grid", "@solidguide/grid-react"] }` to `vite.config.ts`, or the dev server can't find the grid's sort and filter worker.
+- **Vite:** add `optimizeDeps: { exclude: ["@solidguide/grid"] }` to `vite.config.ts`, or the dev server can't find the grid's sort and filter worker. Don't exclude `@solidguide/grid-react`: the page is then blank with "does not provide an export named 'flushSync'".
 
 ## Wrong / Right
 
